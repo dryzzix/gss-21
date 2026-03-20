@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esfera Mágica</title>
+    <style>
+        /* Centraliza a esfera na tela */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a; /* Fundo escuro para destacar a esfera */
+            font-family: sans-serif;
+        }
+
+        .esfera {
+            width: 250px;
+            height: 250px;
+            background-color: #3498db;
+            border-radius: 50%;
+            cursor: pointer;
+            
+            /* Efeito de profundidade 3D */
+            box-shadow: inset -30px -30px 60px rgba(0,0,0,0.5), 
+                        0 0 20px rgba(0,0,0,0.3);
+            
+            /* Suaviza a transição de cor e sombra */
+            transition: background-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        /* Efeito de brilho quando o mouse está em cima */
+        .esfera:hover {
+            box-shadow: inset -30px -30px 60px rgba(0,0,0,0.5), 
+                        0 0 50px rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="esfera" id="minhaEsfera"></div>
+
+    <script>
+        const esfera = document.getElementById('minhaEsfera');
+
+        esfera.addEventListener('mouseenter', () => {
+            // Gera uma cor hexadecimal válida de 6 dígitos
+            const randomColor = Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            const novaCor = "#" + randomColor;
+            
+            // Aplica a nova cor
+            esfera.style.backgroundColor = novaCor;
+        });
+    </script>
+
+</body>
+</html>

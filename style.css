@@ -1,0 +1,23 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+.esfera {
+  width: 200px;
+  height: 200px;
+  background-color: #3498db; /* Cor inicial */
+  border-radius: 50%;
+  cursor: pointer;
+  
+  /* Efeito de profundidade (Sombra interna) */
+  box-shadow: inset -20px -20px 50px rgba(0,0,0,0.2), 
+              20px 20px 30px rgba(0,0,0,0.1);
+              
+  /* Transição suave para a troca de cor */
+  transition: background-color 0.4s ease;
+}
